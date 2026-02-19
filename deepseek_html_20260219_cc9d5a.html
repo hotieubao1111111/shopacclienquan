@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop Acc Liên Quân - Đăng tin mua bán uy tín</title>
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0c1c;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(145deg, #141b2b, #0d1222);
+            padding: 1rem 0;
+            border-bottom: 3px solid #fbbf24;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .logo h1 i {
+            color: #fbbf24;
+            margin-right: 8px;
+            -webkit-text-fill-color: initial;
+        }
+
+        /* Auth Buttons */
+        .auth-area {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-login {
+            background: transparent;
+            border: 2px solid #fbbf24;
+            color: #fbbf24;
+        }
+
+        .btn-login:hover {
+            background: #fbbf24;
+            color: #0a0c1c;
+        }
+
+        .btn-register {
+            background: #fbbf24;
+            color: #0a0c1c;
+        }
+
+        .btn-register:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+        }
+
+        .btn-logout {
+            background: #3b3f5c;
+            color: white;
+        }
+
+        .btn-logout:hover {
+            background: #dc2626;
+        }
+
+        .user-greeting {
+            color: #fbbf24;
+            font-weight: 500;
+            margin-right: 10px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1300px;
+            margin: 2.5rem auto;
+            padding: 0 25px;
+        }
+
+        /* Post button */
+        .post-btn-container {
+            margin-bottom: 30px;
+        }
+
+        .btn-post {
+            background: linear-gradient(145deg, #fbbf24, #f59e0b);
+            color: #0a0c1c;
+            padding: 14px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 16px rgba(251, 191, 36, 0.2);
+        }
+
+        .btn-post:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-post:disabled {
+            background: #334155;
+            color: #94a3b8;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        /* Product Grid */
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-left: 6px solid #fbbf24;
+            padding-left: 18px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: #1a1f33;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+            transition: all 0.3s ease;
+            border: 1px solid #2d334f;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            border-color: #fbbf24;
+            box-shadow: 0 20px 40px rgba(251, 191, 36, 0.15);
+        }
+
+        .card-image {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #ef4444;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+
+        /* Admin actions (sửa/xóa) */
+        .admin-actions {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            display: flex;
+            gap: 8px;
+            z-index: 10;
+        }
+
+        .btn-edit, .btn-delete {
+            padding: 6px 14px;
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-edit {
+            background: #3b82f6;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #2563eb;
+        }
+
+        .btn-delete {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+        }
+
+        .card-content {
+            padding: 20px;
+        }
+
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .card-desc {
+            color: #a0a8c0;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stat-item {
+            background: #252b44;
+            padding: 6px 14px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: #cbd5e1;
+        }
+
+        .stat-item i {
+            color: #fbbf24;
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #2d334f;
+            padding-top: 18px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .price {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: #fbbf24;
+        }
+
+        .price small {
+            font-size: 0.8rem;
+            color: #7e8aa8;
+            font-weight: 400;
+        }
+
+        .contact-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-contact {
+            border: none;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.9rem;
+        }
+
+        .btn-facebook {
+            background: #0866ff;
+            color: white;
+        }
+
+        .btn-facebook:hover {
+            background: #0052cd;
+            transform: scale(1.05);
+        }
+
+        .btn-zalo {
+            background: #0068ff;
+            color: white;
+        }
+
+        .btn-zalo:hover {
+            background: #0052c7;
+            transform: scale(1.05);
+        }
+
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: #1a1f33;
+            padding: 30px 20px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid #2d334f;
+        }
+
+        .feature-card i {
+            font-size: 2.5rem;
+            color: #fbbf24;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .feature-card p {
+            color: #98a1bb;
+        }
+
+        /* Footer */
+        footer {
+            background: #141b2b;
+            padding: 2.5rem 0;
+            margin-top: 3rem;
+            border-top: 2px solid #fbbf24;
+        }
+
+        .footer-content {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 25px;
+            text-align: center;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 25px;
+        }
+
+        .contact-links a {
+            color: #fbbf24;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+        }
+
+        .contact-links a:hover {
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            color: #7e8aa8;
+            font-size: 0.95rem;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: #1a1f33;
+            padding: 35px;
+            border-radius: 30px;
+            width: 90%;
+            max-width: 500px;
+            border: 1px solid #fbbf24;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            font-size: 28px;
+            color: #98a1bb;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close:hover {
+            color: #fbbf24;
+        }
+
+        .modal h2 {
+            color: #fbbf24;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.9rem;
+        }
+
+        .modal input, .modal textarea {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 15px;
+            border: 1px solid #2d334f;
+            border-radius: 40px;
+            background: #0f1425;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .modal input:focus, .modal textarea:focus {
+            border-color: #fbbf24;
+        }
+
+        .modal textarea {
+            border-radius: 20px;
+            min-height: 100px;
+        }
+
+        .modal button[type="submit"] {
+            width: 100%;
+            padding: 14px;
+            background: #fbbf24;
+            border: none;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 10px;
+        }
+
+        .modal button[type="submit"]:hover {
+            background: #f59e0b;
+        }
+
+        .switch-link {
+            text-align: center;
+            margin-top: 18px;
+            color: #98a1bb;
+        }
+
+        .switch-link span {
+            color: #fbbf24;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="header-content">
+        <div class="logo">
+            <h1><i class="fas fa-gamepad"></i> LQ Shop</h1>
+        </div>
+        <div class="auth-area" id="authArea">
+            <!-- Sẽ được cập nhật bằng JS -->
+        </div>
+    </div>
+</header>
+
+<main class="container">
+    <!-- Nút đăng tin -->
+    <div class="post-btn-container">
+        <button class="btn-post" id="postBtn" onclick="openPostModal()" disabled>
+            <i class="fas fa-plus-circle"></i> Đăng tin bán acc
+        </button>
+    </div>
+
+    <!-- Danh sách sản phẩm -->
+    <h2 class="section-title">
+        <i class="fas fa-fire"></i> Tài khoản đang giao dịch
+    </h2>
+    <div id="productGrid" class="product-grid">
+        <!-- JS sẽ render vào đây -->
+    </div>
+
+    <!-- Features -->
+    <div class="features">
+        <div class="feature-card">
+            <i class="fas fa-shield-alt"></i>
+            <h3>Bảo hành trọn đời</h3>
+            <p>Đổi trả trong 7 ngày nếu có vấn đề</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-bolt"></i>
+            <h3>Giao dịch chớp nhoáng</h3>
+            <p>Nhận acc ngay sau khi thanh toán</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-headset"></i>
+            <h3>Hỗ trợ 24/7</h3>
+            <p>Chat trực tiếp qua Facebook, Zalo</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-gem"></i>
+            <h3>Acc chất lượng cao</h3>
+            <p>Được kiểm duyệt kỹ lưỡng</p>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <div class="contact-links">
+            <a href="https://www.facebook.com/100075016752814" target="_blank">
+                <i class="fab fa-facebook"></i> Facebook
+            </a>
+            <a href="https://zalo.me/0999999999" target="_blank">
+                <i class="fab fa-zalo"></i> Zalo
+            </a>
+            <a href="tel:0999999999">
+                <i class="fas fa-phone-alt"></i> 0999.999.999
+            </a>
+            <a href="mailto:lqshop@gmail.com">
+                <i class="fas fa-envelope"></i> Email
+            </a>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2024 Shop Acc Liên Quân - Uy tín tạo nên thương hiệu</p>
+        </div>
+    </div>
+</footer>
+
+<!-- MODAL ĐĂNG NHẬP / ĐĂNG KÝ -->
+<div id="authModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('auth')">&times;</span>
+        <h2 id="authTitle">Đăng nhập</h2>
+        <form id="authForm">
+            <input type="text" id="authUsername" placeholder="Tên đăng nhập" required>
+            <input type="password" id="authPassword" placeholder="Mật khẩu" required>
+            <input type="password" id="authConfirmPass" placeholder="Xác nhận mật khẩu" style="display: none;">
+            <button type="submit" id="authSubmit">Đăng nhập</button>
+        </form>
+        <div class="switch-link" id="authSwitch">
+            <span id="switchText">Chưa có tài khoản? Đăng ký ngay</span>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL ĐĂNG / SỬA TIN -->
+<div id="postModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('post')">&times;</span>
+        <h2>Đăng tin bán acc</h2>
+        <form id="postForm">
+            <input type="text" id="postTitle" placeholder="Tiêu đề (VD: Acc Thách Đấu 2000đ)" required>
+            <textarea id="postDesc" placeholder="Mô tả chi tiết acc..." required></textarea>
+            <input type="text" id="postRank" placeholder="Rank hiện tại" required>
+            <input type="number" id="postHeroes" placeholder="Số tướng" required>
+            <input type="number" id="postSkins" placeholder="Số skin" required>
+            <input type="number" id="postPrice" placeholder="Giá bán (VNĐ)" required>
+            <input type="url" id="postImage" placeholder="Link hình ảnh (URL)" required>
+            <input type="hidden" id="postId">
+            <button type="submit" id="postSubmit">Đăng tin</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    // ==================== DỮ LIỆU ====================
+    let users = JSON.parse(localStorage.getItem('users')) || [
+        { username: 'admin', password: 'admin123' }
+    ];
+    
+    let accounts = JSON.parse(localStorage.getItem('accounts')) || [
+        {
+            id: 1,
+            title: 'Acc Thách Đấu 1500đ',
+            desc: 'Full tướng, nhiều skin giới hạn, bộ sưu tập đồ sộ',
+            rank: 'Thách Đấu 1500đ',
+            heroes: 352,
+            skins: 810,
+            price: 1250000,
+            image: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400',
+            seller: 'admin'
+        },
+        {
+            id: 2,
+            title: 'Acc Cao Thủ 75đ',
+            desc: 'Nhiều tướng meta, skin event mới nhất',
+            rank: 'Cao Thủ 75đ',
+            heroes: 185,
+            skins: 312,
+            price: 680000,
+            image: 'https://images.unsplash.com/photo-1511512578047-dfb367046420?w=400',
+            seller: 'admin'
+        },
+        {
+            id: 3,
+            title: 'Acc Kim Cương 1',
+            desc: 'Acc phụ, nhiều tướng, thích hợp leo rank',
+            rank: 'Kim Cương 1',
+            heroes: 92,
+            skins: 145,
+            price: 220000,
+            image: 'https://images.unsplash.com/photo-1493711662062-fa541adb3fc8?w=400',
+            seller: 'admin'
+        }
+    ];
+
+    let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+    // ==================== HÀM LƯU ====================
+    function saveToStorage() {
+        localStorage.setItem('users', JSON.stringify(users));
+        localStorage.setItem('accounts', JSON.stringify(accounts));
+        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+    }
+
+    // ==================== HIỂN THỊ SẢN PHẨM ====================
+    function renderProducts() {
+        const grid = document.getElementById('productGrid');
+        if (!grid) return;
+
+        if (accounts.length === 0) {
+            grid.innerHTML = '<p style="text-align: center; color: #7e8aa8; grid-column: 1/-1; padding: 50px;">Chưa có tài khoản nào được đăng bán.</p>';
+            return;
+        }
+
+        grid.innerHTML = accounts.map(acc => {
+            const isOwner = currentUser && currentUser.username === acc.seller;
+            return `
+                <div class="product-card" data-id="${acc.id}">
+                    ${isOwner ? `
+                        <div class="admin-actions">
+                            <button class="btn-edit" onclick="editAccount(${acc.id})"><i class="fas fa-edit"></i> Sửa</button>
+                            <button class="btn-delete" onclick="deleteAccount(${acc.id})"><i class="fas fa-trash"></i> Xóa</button>
+                        </div>
+                    ` : ''}
+                    <div class="card-image" style="background-image: url('${acc.image}'); background-size: cover; background-position: center;"></div>
+                    <div class="card-content">
+                        <h3 class="card-title">${acc.title}</h3>
+                        <p class="card-desc">${acc.desc}</p>
+                        <div class="stats">
+                            <span class="stat-item"><i class="fas fa-trophy"></i> ${acc.rank}</span>
+                            <span class="stat-item"><i class="fas fa-skull"></i> ${acc.heroes} tướng</span>
+                            <span class="stat-item"><i class="fas fa-palette"></i> ${acc.skins} skin</span>
+                        </div>
+                        <div class="card-footer">
+                            <span class="price">${acc.price.toLocaleString()}đ</span>
+                            <div class="contact-buttons">
+                                <button class="btn-contact btn-facebook" onclick="window.open('https://www.facebook.com/100075016752814', '_blank')">
+                                    <i class="fab fa-facebook-messenger"></i> Chat FB
+                                </button>
+                                <button class="btn-contact btn-zalo" onclick="window.open('https://zalo.me/0999999999', '_blank')">
+                                    <i class="fab fa-zalo"></i> Zalo
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    // ==================== XỬ LÝ AUTH ====================
+    function updateAuthUI() {
+        const authArea = document.getElementById('authArea');
+        const postBtn = document.getElementById('postBtn');
+        
+        if (currentUser) {
+            authArea.innerHTML = `
+                <span class="user-greeting"><i class="fas fa-user-circle"></i> ${currentUser.username}</span>
+                <button class="btn btn-logout" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Đăng xuất</button>
+            `;
+            postBtn.disabled = false;
+        } else {
+            authArea.innerHTML = `
+                <button class="btn btn-login" onclick="openAuthModal('login')"><i class="fas fa-sign-in-alt"></i> Đăng nhập</button>
+                <button class="btn btn-register" onclick="openAuthModal('register')"><i class="fas fa-user-plus"></i> Đăng ký</button>
+            `;
+            postBtn.disabled = true;
+        }
+    }
+
+    function openAuthModal(type) {
+        document.getElementById('authModal').style.display = 'flex';
+        const title = document.getElementById('authTitle');
+        const submitBtn = document.getElementById('authSubmit');
+        const confirmPass = document.getElementById('authConfirmPass');
+        const switchText = document.getElementById('switchText');
+
+        if (type === 'login') {
+            title.textContent = 'Đăng nhập';
+            submitBtn.textContent = 'Đăng nhập';
+            confirmPass.style.display = 'none';
+            switchText.textContent = 'Chưa có tài khoản? Đăng ký ngay';
+            document.getElementById('authForm').setAttribute('data-mode', 'login');
+        } else {
+            title.textContent = 'Đăng ký';
+            submitBtn.textContent = 'Đăng ký';
+            confirmPass.style.display = 'block';
+            switchText.textContent = 'Đã có tài khoản? Đăng nhập';
+            document.getElementById('authForm').setAttribute('data-mode', 'register');
+        }
+    }
+
+    function closeModal(modalType) {
+        if (modalType === 'auth') {
+            document.getElementById('authModal').style.display = 'none';
+        } else {
+            document.getElementById('postModal').style.display = 'none';
+        }
+    }
+
+    // Xử lý auth form
+    document.getElementById('authForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const mode = this.getAttribute('data-mode');
+        const username = document.getElementById('authUsername').value.trim();
+        const password = document.getElementById('authPassword').value;
+        const confirmPass = document.getElementById('authConfirmPass').value;
+
+        if (mode === 'register') {
+            if (password !== confirmPass) {
+                alert('Mật khẩu xác nhận không khớp!');
+                return;
+            }
+            if (users.find(u => u.username === username)) {
+                alert('Tên đăng nhập đã tồn tại!');
+                return;
+            }
+            users.push({ username, password });
+            alert('Đăng ký thành công! Mời đăng nhập.');
+            openAuthModal('login');
+        } else {
+            const user = users.find(u => u.username === username && u.password === password);
+            if (user) {
+                currentUser = { username: user.username };
+                saveToStorage();
+                updateAuthUI();
+                renderProducts();
+                closeModal('auth');
+                alert('Đăng nhập thành công!');
+            } else {
+                alert('Sai tên đăng nhập hoặc mật khẩu!');
+            }
+        }
+        this.reset();
+    });
+
+    // Chuyển đổi login/register
+    document.getElementById('switchText').addEventListener('click', function() {
+        const currentMode = document.getElementById('authForm').getAttribute('data-mode');
+        if (currentMode === 'login') {
+            openAuthModal('register');
+        } else {
+            openAuthModal('login');
+        }
+    });
+
+    function logout() {
+        currentUser = null;
+        localStorage.removeItem('currentUser');
+        updateAuthUI();
+        renderProducts();
+    }
+
+    // ==================== XỬ LÝ ĐĂNG TIN ====================
+    function openPostModal() {
+        if (!currentUser) {
+            alert('Vui lòng đăng nhập để đăng tin!');
+            return;
+        }
+        document.getElementById('postModal').style.display = 'flex';
+        document.getElementById('postForm').reset();
+        document.getElementById('postId').value = '';
+        document.getElementById('postSubmit').textContent = 'Đăng tin';
+    }
+
+    document.getElementById('postForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (!currentUser) {
+            alert('Phiên đăng nhập hết hạn!');
+            closeModal('post');
+            return;
+        }
+
+        const id = document.getElementById('postId').value;
+        const accountData = {
+            title: document.getElementById('postTitle').value,
+            desc: document.getElementById('postDesc').value,
+            rank: document.getElementById('postRank').value,
+            heroes: parseInt(document.getElementById('postHeroes').value),
+            skins: parseInt(document.getElementById('postSkins').value),
+            price: parseInt(document.getElementById('postPrice').value),
+            image: document.getElementById('postImage').value,
+            seller: currentUser.username
+        };
+
+        if (id) {
+            // Sửa tin
+            const index = accounts.findIndex(a => a.id == id && a.seller === currentUser.username);
+            if (index !== -1) {
+                accounts[index] = { ...accounts[index], ...accountData };
+                alert('Cập nhật tin thành công!');
+            }
+        } else {
+            // Đăng tin mới
+            accountData.id = Date.now();
+            accounts.push(accountData);
+            alert('Đăng tin thành công!');
+        }
+
+        saveToStorage();
+        renderProducts();
+        closeModal('post');
+        this.reset();
+    });
+
+    // Sửa tin
+    function editAccount(id) {
+        if (!currentUser) return;
+        const acc = accounts.find(a => a.id == id && a.seller === currentUser.username);
+        if (!acc) return;
+
+        document.getElementById('postId').value = acc.id;
+        document.getElementById('postTitle').value = acc.title;
+        document.getElementById('postDesc').value = acc.desc;
+        document.getElementById('postRank').value = acc.rank;
+        document.getElementById('postHeroes').value = acc.heroes;
+        document.getElementById('postSkins').value = acc.skins;
+        document.getElementById('postPrice').value = acc.price;
+        document.getElementById('postImage').value = acc.image;
+        document.getElementById('postSubmit').textContent = 'Cập nhật tin';
+        
+        openPostModal();
+    }
+
+    // Xóa tin
+    function deleteAccount(id) {
+        if (!currentUser) return;
+        if (!confirm('Bạn chắc chắn muốn xóa tài khoản này?')) return;
+        
+        accounts = accounts.filter(a => !(a.id == id && a.seller === currentUser.username));
+        saveToStorage();
+        renderProducts();
+    }
+
+    // ==================== KHỞI TẠO ====================
+    document.addEventListener('DOMContentLoaded', function() {
+        saveToStorage();
+        updateAuthUI();
+        renderProducts();
+    });
+
+    // Đóng modal khi click ra ngoài
+    window.onclick = function(event) {
+        if (event.target.classList.contains('modal')) {
+            event.target.style.display = 'none';
+        }
+    }
+</script>
+</body>
+</html>
